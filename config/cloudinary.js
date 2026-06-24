@@ -3,9 +3,9 @@ const { CloudinaryStorage } = require('multer-storage-cloudinary');
 const multer = require('multer');
 
 cloudinary.config({
-  cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
-  api_key: process.env.CLOUDINARY_API_KEY,
-  api_secret: process.env.CLOUDINARY_API_SECRET,
+  myschoolapp: process.env.CLOUDINARY_CLOUD_NAME,
+  mongodb+srv://Farisha:admin@cluster0.sh9bn2q.mongodb.net/?appName=Cluster0  : process.env.CLOUDINARY_API_KEY,
+  w487-rZfH41o8_k_nN_n5YC3fSg5240d417ca0e69f74cbf42c4d88d95ee: process.env.CLOUDINARY_API_SECRET,
 });
 
 const storage = new CloudinaryStorage({

@@ -11,7 +11,7 @@ const app = express();
 // This is required because browser blocks cross-origin requests by default
 // ════════════════════════════════════════════
 app.use(cors({
-  origin: process.env.FRONTEND_URL || 'http://localhost:3000',
+  origin: process.env.FRONTEND_URL || 'https://schoollms-frontend.vercel.app',
   methods: ['GET', 'POST', 'PUT', 'DELETE'],
   allowedHeaders: ['Content-Type', 'Authorization'],
   credentials: true,
@@ -55,5 +55,5 @@ app.use((err, req, res, next) => {
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {
   console.log(`🚀 SchoolLMS backend running on port ${PORT}`);
-  console.log(`📡 CORS enabled for: ${process.env.FRONTEND_URL || 'http://localhost:3000'}`);
+  console.log(`📡 CORS enabled for: ${process.env.FRONTEND_URL || 'https://schoollms-frontend.vercel.app'}`);
 });
