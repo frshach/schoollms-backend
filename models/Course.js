@@ -1,22 +1,16 @@
 const mongoose = require('mongoose');
 
-// Mirror of original courses table
-const courseSchema = new mongoose.Schema({
+const CourseSchema = new mongoose.Schema({
+  courseCode: {
+    type: String,
+    unique: true,
+    required: true
+  },
   courseName: {
     type: String,
-    required: [true, 'Course name is required'],
-    trim: true,
-    maxlength: [100, 'Course name cannot exceed 100 characters'],
+    required: true
   },
-  description: {
-    type: String,
-    trim: true,
-  },
-  teacherId: {
-    type: mongoose.Schema.Types.ObjectId,
-    ref: 'User',
-    required: true,
-  },
+  description: String
 }, { timestamps: true });
 
-module.exports = mongoose.model('Course', courseSchema);
+module.exports = mongoose.model('Course', CourseSchema);
